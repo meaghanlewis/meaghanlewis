@@ -1,666 +1,468 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-        <title>Meaghan Lewis</title>
-        <!--    favicon-->
-        <link rel="shortcut icon" href="image/m.ico" type="image/x-icon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meaghan Osagie Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky top bar, sunny hero with a code-card visual, then tinted/plain bands alternating down the page. */
+:root {
+  color-scheme: light;
+  --bg: #FAFBFF;
+  --surface: #FFFFFF;
+  --tint: #EDF1FF;
+  --fg: #14183A;
+  --muted: #4A4F7A;
+  --line: #DCE1F5;
+  --blue: #2F5BFF;
+  --on-blue: #FFFFFF;
+  --hero-bg: #FFD23F;
+  --hero-fg: #14183A;
+  --hl-bg: #FFFFFF;
+  --hl-fg: #14183A;
+  --code-bg: #14183A;
+  --code-fg: #EDEFFF;
+  --code-dim: #8E94C9;
+  --code-a: #FFD23F;
+  --code-b: #6FE3C1;
+  --code-c: #9DB4FF;
+  --coral: #FF6F61;
+  --mint: #2ED3A8;
+  --sun: #FFC933;
+  --f1: #5C84FF;
+  --f2: #FF6F61;
+  --f3: #2ED3A8;
+  --f4: #FFC933;
+  --f5: #B79BFF;
+  --f6: #5CCBFF;
+  --ink: #14183A;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1030; --surface: #171A48; --tint: #131644; --fg: #F1F2FF; --muted: #B4B9E6;
+    --line: #2B3070; --blue: #7C9BFF; --on-blue: #0E1030; --hero-bg: #1E2370; --hero-fg: #F1F2FF;
+    --hl-bg: #FFC933; --hl-fg: #14183A; --code-bg: #080A22; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1030; --surface: #171A48; --tint: #131644; --fg: #F1F2FF; --muted: #B4B9E6;
+  --line: #2B3070; --blue: #7C9BFF; --on-blue: #0E1030; --hero-bg: #1E2370; --hero-fg: #F1F2FF;
+  --hl-bg: #FFC933; --hl-fg: #14183A; --code-bg: #080A22; color-scheme: dark;
+}
 
-        <!-- Bootstrap -->
-        <link href="css/bootstrap.min.css" rel="stylesheet">
-        <link href="css/bootstrap-theme.min.css" rel="stylesheet">
-        <link href="css/font-awesome.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="css/themify-icons.css">
-        <!-- strock-Gap-icon -->
-        <link rel="stylesheet" href="vendors/linear-icon/style.css">
-        <!-- magnific popup-->
-        <link rel="stylesheet" href="vendors/magnific-popup/magnific-popup.css">
-        <!--        owl carousel css-->
-        <link rel="stylesheet" href="vendors/owl-carousel/owl.carousel.min.css">
-        <link rel="stylesheet" href="vendors/owl-carousel/animate.css">
-        <!--    css-->
-        <link rel="stylesheet" href="css/style.css">
-        <link rel="stylesheet" href="css/responsive.css">
-        <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-        <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-        <![endif]-->
-        <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-117332578-1"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
+html { scroll-behavior: smooth; scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
-          gtag('config', 'UA-117332578-1');
-        </script>
-    </head>
-    <body>
-        <!-- Preloader-->
-        <div class="loader-container">
-			<div class="loader">
-				<div id="mask">
-                    <svg class="preloader-icon" width="34" height="38" viewbox="0 0 34 38">
-                      <path class="preloader-path" stroke-dashoffset="0" d="M29.437 8.114L19.35 2.132c-1.473-.86-3.207-.86-4.68 0L4.153 8.114C2.68 8.974 1.5 10.56 1.5 12.28v11.964c0 1.718 1.22 3.306 2.69 4.165l10.404 5.98c1.47.86 3.362.86 4.834 0l9.97-5.98c1.472-.86 2.102-2.45 2.102-4.168V12.28c0-1.72-.59-3.306-2.063-4.166z"></path>
-                    </svg>
-              </div>
-			</div>
-		</div>
-        <!-- End Preloader-->
-        <header>
-            <nav class="navbar navbar-fixed-top header-full header-dark" data-spy="affix" data-offset-top="80">
-                <div class="container-fluid">
-                    <div class="navbar-header">
-                        <div class="burger-icon">
-                            <span class="icon-bar top"></span>
-                            <span class="icon-bar middle"></span>
-                            <span class="icon-bar bottom"></span>
-                        </div>
-                        <!-- <a class="navbar-brand" href="index.html">Meaghan Lewis</a> -->
-                    </div>
-                </div>
-            </nav>
-            <div class="canvas-menu">
-                <div class="header-inner">
-                    <!-- <a href="index.html" class="nav-logo hidden-con">Meaghan Lewis</a> -->
-                    <div class="close"><i class="ti-close"></i></div>
-                    <div class="menunav-container">
-                        <ul class="menu" id="nav">
-                            <li class="active"><a href="#home">Home</a></li>
-                            <li><a href="#about">About</a></li>
-                            <li><a href="#expertise">Expertise</a></li>
-                            <li><a href="#experiences">Experiences</a></li>
-                            <li><a href="#blog">Articles</a></li>
-                            <li><a href="#contact">Contact</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </header>
-        <!--=============Start hero section===========-->
-        <section class="hero-section dk-bg">
-            <div class="container">
-                <div class="row">
-                    <div class="col-sm-7 static">
-                        <div class="hero-content">
-                            <h3 class="hello-t">Hello! I'm</h3>
-                            <h1 class="name-t">Meaghan</h1>
-                    </div>
-                    <div class="col-sm-7 hero-img">
-                        <img class="img-responsive" src="image/home3/banner/meaghan.jpg" alt="hero">
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--=============End hero section===========-->
-        <!--========== start about area==========-->
-        <section class="about-area dk-bg-light" id="about">
-            <div class="container">
-                <div class="row">
-                    <div class="col-sm-3 about-title">
-                        <h2>ABOUT Me</h2>
-                        <!-- <h4>Meaghan Lewis</h4> -->
-                    </div>
-                    <div class="col-sm-9 about-text">
-                        <p>I am originally from sunny Southern California.
-                          I have lived in many states, but believe that the west coast is the best coast and always find my way back to California.
-                          I moved to the San Francisco Bay Area after graduating from Northwestern University with a B.S. in Computer Engineering.</p>
-                        <br />
-                        <p>Since living in the Bay, I have been fortunate to work at awesome places and learn and apply new skills.
-                           I am currently a Content Developer. Previously, I've been a Developer Advocate, Technical Program Manager, and 7+ years as a QA Engineer. I enjoy continuing to grow and learn.</p>
-                        <br />
-                        <p>When I am not working, I'm looking for my next adventure. I absolutely love to travel, and am
-                          always on the lookout for flight deals to exotic places.
-                          I also really love to cook and experiment with new recipres.
-                          And when Im not doing any of those other things, you can catch me hanging out with my husband, son, and our two dogs.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--========== End about area==========-->
-        <!--============start services area==========-->
-        <!-- <section class="services-area sec-pad dk-bg" id="service">
-            <div class="container">
-                <div class="section-title dk-gray-sec">
-                    <h2> services</h2>
-                    <p>Elated Themes provide a large collection of elements and shortcodes Create any of elements and shortcodes Create </p>
-                </div>
-                <div class="services-slider owl-carousel">
-                    <div class="item service-item">
-                        <i class="ti-layout"></i>
-                        <h2 class="title">Web Design</h2>
-                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-                    </div>
-                    <div class="item service-item">
-                        <i class="ti-pencil-alt"></i>
-                        <h2 class="title">App Design</h2>
-                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-                    </div>
-                    <div class="item service-item">
-                        <i class="ti-settings"></i>
-                        <h2 class="title">UI/UX Research</h2>
-                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-                    </div>
-                    <div class="item service-item">
-                        <i class="ti-layout"></i>
-                        <h2 class="title">Web Design</h2>
-                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-                    </div>
-                    <div class="item service-item">
-                        <i class="ti-pencil-alt"></i>
-                        <h2 class="title">App Design</h2>
-                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-                    </div>
-                    <div class="item service-item">
-                        <i class="ti-settings"></i>
-                        <h2 class="title">UI/UX Research</h2>
-                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-                    </div>
-                    <div class="item service-item">
-                        <i class="ti-settings"></i>
-                        <h2 class="title">UI/UX Research</h2>
-                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-                    </div>
-                </div>
-            </div>
-        </section> -->
-        <!--============start services area==========-->
-        <!--======== start portfolio-2 area=========-->
-        <section class="portfolio-2-area sec-pad dk-bg-light" id="portfolio">
-            <div class="container">
-                <div class="section-title dk-gray-sec">
-                    <h2>My Presentations</h2>
-                    <p>Presentations from talks I have given </p>
-                </div>
-                <div id="portfolio-grid" class="row portfolio-gallery">
-                    <div class="col-sm-4 col-xs-6 portfolio-item gr brand">
-                        <div class="gallery-item">
-                            <a href="https://www.slideshare.net/MeaghanLewis1/keeping-your-tests-lean" target="_blank">
-                                <img src="image/home3/portfolio/lean.png" alt="">
-                            </a>
-                            <div class="text">
-                                <h2>Keeping Your Tests Lean</h2>
-                                <p>Strategies for fast, valuable, reliable tests.</p>
-                                <br />
-                                <p>Presented at:</p>
-                                <p>Agile Testing Days: Boston, MA | June 2018</p>
-                                <p>SeleniumConf: Berlin, Germany | October 2017</p>
-                                <p>SauceCon: San Francisco, CA | June 2017</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-4 col-xs-6 portfolio-item app brand">
-                        <div class="gallery-item">
-                            <a href="https://www.slideshare.net/MeaghanLewis1/maintaining-quality-in-open-source-89412818" target="_blank">
-                                <img src="image/home3/portfolio/opensource.png" alt="">
-                            </a>
-                            <div class="text">
-                                <h2>Maintaining quality in open source</h2>
-                                <p>Best practices for ensuring quality.</p>
-                                <br />
-                                <p>Presented at:</p>
-                                <p>SauceCon: San Francisco, CA | June 2018</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-4 col-xs-6 portfolio-item gr brand">
-                        <div class="gallery-item">
-                            <a href="https://www.slideshare.net/MeaghanLewis1/making-cross-browser-tests-beautiful-v2-2017-76845932" target="_blank">
-                                <img src="image/home3/portfolio/crossbrowser.png" alt="">
-                            </a>
-                            <div class="text">
-                                <h2>Making cross-browser tests beautiful</h2>
-                                <p>Design tests that work seamlessly across all browsers.</p>
-                                <br />
-                                <p>Presented at:</p>
-                                <p>OSCON: Austin, TX | May 2017 </p>
-                                <p>SeleniumConf: London, UK | November 2016 </p>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- <div class="col-sm-4 col-xs-6 portfolio-item gr brand">
-                        <div class="gallery-item">
-                            <a href="javascript:void(0);">
-                                <img src="image/home3/portfolio/4.jpg" alt="">
-                            </a>
-                            <div class="text">
-                                <h2>Asweome Busienss Card</h2>
-                                <p>Lorem ipsum dolor sit amet.</p>
-                            </div>
-                        </div>
-                    </div> -->
-                    <!-- <div class="col-sm-4 col-xs-6 portfolio-item app brand">
-                        <div class="gallery-item">
-                            <a href="javascript:void(0);">
-                                <img src="image/home3/portfolio/5.jpg" alt="">
-                            </a>
-                            <div class="text">
-                                <h2>Asweome Busienss Card</h2>
-                                <p>Lorem ipsum dolor sit amet.</p>
-                            </div>
-                        </div>
-                    </div> -->
-                    <!-- <div class="col-sm-4 col-xs-6 portfolio-item gr web">
-                        <div class="gallery-item">
-                            <a href="javascript:void(0);">
-                                <img src="image/home3/portfolio/6.jpg" alt="">
-                            </a>
-                            <div class="text">
-                                <h2>Asweome Busienss Card</h2>
-                                <p>Lorem ipsum dolor sit amet.</p>
-                            </div>
-                        </div>
-                    </div> -->
-                </div>
-            </div>
-        </section>
-        <!--======== End portfolio-2 area=========-->
-        <!--============ start expertise-2-area===========-->
-        <section class="expertise-2-area dk-bg" id="expertise">
-            <div class="container">
-                <div class="section-title dk-gray-sec">
-                    <h2>My Expertise</h2>
-                    <!-- <p>Elated Themes provide a large collection of elements and shortcodes. Create any layout combination you can imagine.</p> -->
-                </div>
-                <div class="row expertise2">
-                    <div class="col-md-4 col-sm-6 media expertise-media">
-                        <div class="media-left">
-                            <span class="ti-layout"></span>
-                        </div>
-                        <div class="media-body">
-                            <h4 class="title col-9">Automation testing</h4>
-                            <p>Skilled in automation and can build a framework using any language or framework.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-sm-6 media expertise-media">
-                        <div class="media-left">
-                            <span class="ti-pencil-alt"></span>
-                        </div>
-                        <div class="media-body">
-                            <h4 class="title">Manual Testing</h4>
-                            <p>An expert in the art of manual testing and coming up with happy paths, sad paths and edge cases.</p>
-                        </div>
-                    </div>
-                    <!-- <div class="col-md-4 col-sm-6 media expertise-media">
-                        <div class="media-left">
-                            <span class="ti-settings"></span>
-                        </div>
-                        <div class="media-body">
-                            <h4 class="title">Process setting</h4>
-                            <p>Have implemented quality practices and processes on multiple teams. I work with my teammates to figure out processes that work best for us.</p>
-                        </div>
-                    </div> -->
-                    <div class="col-md-4 col-sm-6 media expertise-media">
-                        <div class="media-left">
-                            <span class="ti-target"></span>
-                        </div>
-                        <div class="media-body">
-                            <h4 class="title">Agile Transformation</h4>
-                            <p>Worked with multiple teams to help instill agile testing activities to accelerate their impact and be involved throughout the SDLC.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-sm-6 media expertise-media">
-                        <div class="media-left">
-                            <span class="ti-lock"></span>
-                        </div>
-                        <div class="media-body">
-                            <h4 class="title">Devops</h4>
-                            <p>Have setup and managed various CI and CD pipeline. I look for infrastructure improvements.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-sm-6 media expertise-media">
-                        <div class="media-left">
-                            <span class="ti-stats-up"></span>
-                        </div>
-                        <div class="media-body">
-                            <h4 class="title">Release management</h4>
-                            <p>Advise how to optimize the release process and limit manual steps of the release.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--============ End expertise-2-area===========-->
-        <!--=============Start fan-fact-area===========-->
-        <!-- <section class="fan-fact-area sec-pad dk-bg-light parallax-bg" data-stellar-background-ratio="0.2">
-            <div class="container">
-                <div class="row">
-                    <div class="col-sm-3">
-                        <div class="fact-item">
-                            <i class="lnr lnr-briefcase"></i>
-                            <span class="counter">535</span>
-                            <h4>projects completed</h4>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="fact-item">
-                            <i class="lnr lnr-rocket"></i>
-                            <span class="counter">125</span>
-                            <h4>happy clients</h4>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="fact-item">
-                            <i class="lnr lnr-gift"></i>
-                            <span class="counter">535</span>
-                            <h4>awards won</h4>
-                        </div>
-                    </div>
-                    <div class="col-sm-3">
-                        <div class="fact-item">
-                            <i class="lnr lnr-diamond"></i>
-                            <span class="counter">250</span>
-                            <h4>Themes published</h4>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section> -->
-        <!--=============End fan-fact-area===========-->
-        <!--============ start exprence-area =============-->
-        <section class="expreence-area sec-pad dk-bg" id="experiences">
-            <div class="container">
-                <div class="section-title dk-gray-sec">
-                    <h2>Experiences</h2>
-                    <!-- <p>Elated Themes provide a large collection of elements and shortcodes. Create any layout combination you can imagine.</p> -->
-                </div>
-                <div class="row">
-                    <div class="col-sm-6 col-xs-12">
-                        <div class="exprence-items">
-                            <h4>March 2022 - present</h4>
-                            <h2 class="title">Senior Content Developer</h2>
-                            <h4>March 2021 - March 2022</h4>
-                            <h2 class="title">Senior Cloud Advocate</h2>
-                            <h4>December 2019 - March 2020</h4>
-                            <h2 class="title">Senior Program Manager</h2>
-                            <h5>Microsoft</h5>
-                            <p>
-                      		</p>
-                          </div>
-                    </div>
-                    <div class="col-sm-6 col-xs-12">
-                        <div class="exprence-items">
-                            <h4>December 2018 - December 2019</h4>
-                            <h2 class="title">Engineering Manager</h2>
-                            <h5>GitHub</h5>
-                            <p>
-                      		</p>
-                          </div>
-                    </div>
-                    <div class="col-sm-6 col-xs-12">
-                        <div class="exprence-items">
-                            <h4>July 2017 - December 2018</h4>
-                            <h2 class="title">Quality Engineer</h2>
-                            <h5>GitHub</h5>
-                            <p>I work with the Editor Tools team which focuses on building the GitHub extension for IDEs. My main responsbilities are to:<br/>
-                      				- Write and execute detailed test plans for every featur developed<br/>
-                      				- Help improve release process <br/>
-                      				- Implement quality processes <br/>
-                      				- Build an automation framework <br/>
-                      				- Facilitate retrospectives on testing and release processes
-                      			</p>
-                          </div>
-                    </div>
-                    <div class="col-sm-6 col-xs-12">
-                        <div class="exprence-items">
-                            <h4>October 2016 - June 2017</h4>
-                            <h2 class="title">Quality Engineer</h2>
-                            <h5>Lever</h5>
-                            <p>I worked primarily on cross-functional project teams to help deliver quality software to our customers. My main activities were to: <br/>
-                      				- Wrote and executed detailed test plans for manual testing of new development projects <br/>
-                      				- Actively contributed to the automation framework in an efficient way so that the framework will be scalable and maintainable <br/>
-                      				- Investigated bugs and contributed to prioritization of feature requests
-                      				- Organized bug bashes – a directed, cross-functional testing session to ensure confidence in our product launches <br/>
-                      				- Evolved QA practices and processes into our SDLC
-                      			</p>
-                        </div>
-                    </div>
-                  </div>
-                  <br />
-                  <br />
-                    <div class="row">
-                      <div class="col-sm-6 col-xs-12">
-                          <div class="exprence-items">
-                              <h4>June 2015 - September 2016</h4>
-                              <h2 class="title">Quality Engineer</h2>
-                              <h5>Earnest</h5>
-                              <p>As the first QA Engineer at Earnest it was my primary focus to create a strong foundation of quality within the organization.<br />
-				                      - Built a robust smoke and regression test suites run in CI <br/>
-				                      - Expanded test coverage to include mobile web, web and native iOS versions <br/>
-				                      - Introduced best testing practices to our agile workflow <br/>
-                              </p>
-                          </div>
-                      </div>
-                        <div class="col-sm-6 col-xs-12">
-                            <div class="exprence-items">
-                                <h4>July 2012 - August 2015</h4>
-                                <h2 class="title">Senior QA Consultant</h2>
-                                <h5>ThoughtWorks</h5>
-                                <p>Worked in agile software development teams across a wide range of technologies and industries to perform various types of testing to produce quality web and mobile applications. I led efforts to transform agile testing within organizations.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-        </section>
-        <!--============ End exprence-area =============-->
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--bg); z-index: 30;
+}
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 
-        <!--=============Start blog-area section===========-->
-        <section class="blog-area sec-pad dk-bg-light" id="blog">
-            <div class="container">
-                <div class="section-title dk-gray-sec">
-                    <h2>My Courses on LinkedIn Learning</h2>
-                    <!-- <p>Elated Themes provide a large collection of elements and shortcodes. Create any layout combination you can imagine.</p> -->
-                </div>
-                <div class="row">
-                    <div class="col-sm-4">
-                        <div class="blog-2-item">
-                            <!-- <a href="https://www.lynda.com/Selenium-tutorials/Learning-Selenium/656801-2.html" class="blog-img img-fill-container" target="_blank">
-                                <img src="image/home3/blog/framework.png" alt="">
-                            </a> -->
-                            <div class="content">
-                                <!-- <h4>technoogy</h4> -->
-                                <a href="https://www.lynda.com/Selenium-tutorials/Learning-Selenium/656801-2.html" target="_blank"><h2>Learning Selenium</h2></a>
-                                <p>Selenium is one of the most popular tools for testing web-based applications. It allows QA engineers to write and automate tests across many different browsers and operating systems, without a special scripting language. This course introduces Selenium to new users, covering installation and basic use cases. </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="blog-2-item">
-                            <!-- <a href="https://www.lynda.com/Selenium-tutorials/Selenium-Essential-Training/696863-2.html" class="blog-img img-fill-container" target="_blank">
-                                <img src="image/home3/blog/tips.png" alt="">
-                            </a> -->
-                            <div class="content">
-                                <!-- <h4>technoogy</h4> -->
-                                <a href="https://www.lynda.com/Selenium-tutorials/Selenium-Essential-Training/696863-2.html" target="_blank"><h2>Selenium Essential Training</h2></a>
-                                <p>Take your Selenium framework skills to the next level. First, Meaghan reviews the fundamentals and shows you how to get the most out of WebDriver. Next, she takes you into the mechanics of advanced locators and interacting with components. Then, she shares how to overcome common synchronization issues. She wraps up by covering workflows and integrations. </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="blog-2-item">
-                            <!-- <a href="https://www.lynda.com/Selenium-tutorials/Test-Automation-Foundations/728391-2.html" class="blog-img img-fill-container" target="_blank">
-                                <img src="image/home3/blog/remote.png" alt="">
-                            </a> -->
-                            <div class="content">
-                                <!-- <h4>technoogy</h4> -->
-                                <a href="https://www.lynda.com/Selenium-tutorials/Test-Automation-Foundations/728391-2.html" target="_blank"><h2>Test Automation Foundations</h2></a>
-                                <p>Automated testing relies on scripting and frameworks like Selenium to prove that products work as expected. Test automation is an enormous time-saver, and it's crucial to continuous integration, continuous delivery, and agile software development. This course covers the foundations of test automation, as well as different strategies for implementation.  </p>
-                            </div>
-                        </div>
-                    </div>
-                  </div>
-                <div class="row">
-                </div>
-            </div>
-        </section>
-        <!--=============End course-area section===========-->
+.wrap {
+  width: 100%; max-width: 1160px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
 
-        <!--=============Start blog-area section===========-->
-        <section class="blog-area sec-pad dk-bg-light" id="blog">
-            <div class="container">
-                <div class="section-title dk-gray-sec">
-                    <h2>My Articles</h2>
-                    <!-- <p>Elated Themes provide a large collection of elements and shortcodes. Create any layout combination you can imagine.</p> -->
-                </div>
-                <div class="row">
-                    <div class="col-sm-4">
-                        <div class="blog-2-item">
-                            <a href="https://techbeacon.com/how-choose-best-test-framework" class="blog-img img-fill-container" target="_blank">
-                                <img src="image/home3/blog/framework.png" alt="">
-                            </a>
-                            <div class="content">
-                                <!-- <h4>technoogy</h4> -->
-                                <a href="https://techbeacon.com/how-choose-best-test-framework" target="_blank"><h2>How to choose the best test framework</h2></a>
-                                <h5><span>June 2018</span></h5>
-                                <p>Here's a repeatable process to help you select the best test framework for your project. </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="blog-2-item">
-                            <a href="https://techbeacon.com/tips-tools-automating-desktop-app-testing" class="blog-img img-fill-container" target="_blank">
-                                <img src="image/home3/blog/tips.png" alt="">
-                            </a>
-                            <div class="content">
-                                <!-- <h4>technoogy</h4> -->
-                                <a href="https://techbeacon.com/tips-tools-automating-desktop-app-testing" target="_blank"><h2>Top tips and tools for automating desktop-app testing</h2></a>
-                                <h5><span>June 2018</span></h5>
-                                <p>Here are some tips and tricks to approach desktop automation. </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="blog-2-item">
-                            <a href="https://techbeacon.com/remote-testing-teams-how-overcome-key-challenges" class="blog-img img-fill-container" target="_blank">
-                                <img src="image/home3/blog/remote.png" alt="">
-                            </a>
-                            <div class="content">
-                                <!-- <h4>technoogy</h4> -->
-                                <a href="https://techbeacon.com/remote-testing-teams-how-overcome-key-challenges" target="_blank"><h2>Remote testing teams: How to overcome key challenges</h2></a>
-                                <h5><span>Feb 2018</span></h5>
-                                <p>Working remotely allows flexibility in workplace and schedule. Here's how to be flexible and adjust the way you work. </p>
-                            </div>
-                        </div>
-                    </div>
-                  </div>
-                <div class="row">
-                    <div class="col-sm-4">
-                        <div class="blog-2-item">
-                            <a href="https://techbeacon.com/6-software-testing-books-every-engineer-should-read" class="blog-img img-fill-container" target="_blank">
-                                <img src="image/home3/blog/books.png" alt="">
-                            </a>
-                            <div class="content">
-                                <!-- <h4>DESIGN</h4> -->
-                                <a href="https://techbeacon.com/6-software-testing-books-every-engineer-should-read" target="_blank"><h2>6 new books every software testing engineer should read</h2></a>
-                                <h5><span>Nov 2017</span></h5>
-                                <p>What are the best books on software testing? Here are 6 book recaps you won't want to miss</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="blog-2-item">
-                            <a href="https://techbeacon.com/3-ways-keep-your-tests-lean" class="blog-img img-fill-container" target="_blank">
-                                <img src="image/home3/blog/lean.png" alt="">
-                            </a>
-                            <div class="content">
-                                <!-- <h4>TRAVEL</h4> -->
-                                <a href="https://techbeacon.com/3-ways-keep-your-tests-lean" target="_blank"><h2>3 ways to keep your tests lean</h2></a>
-                                <h5><span>Sep 2017</span></h5>
-                                <p>Is your test suite too big, too slow, and failure prone? Here's how to streamline for faster, more reliable tests.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!--=============End blog-area section===========-->
-        <!--========== start contact-area =============-->
-        <section class="contact-area sec-pad dk-bg" id="contact">
-            <div class="container">
-                <div class="section-title dk-gray-sec">
-                    <h2>Contact Me</h2>
-                    <!-- <p>Send me a message here. I'll get back as soon as I can.</p> -->
-                </div>
-                <div class="contact-form2">
-                    <form id="contact-form" class="contact-form" method="POST" action="https://script.google.com/macros/s/AKfycbxKQY9CeoD_Lrc6AlREXuMFVqFOQmtTNmGxI1cysojuav0oxdoW/exec" enctype="multipart/form-data">
-                        <label class="sr-only">Keep this field blank</label>
-                        <input id="honeypot" type="text" name="honeypot" value="" />
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="form-name">Name</label>
-                                    <input id="form-name" name="contactName" type="text" class="form-control contact-name" placeholder="Type your name">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="form-email">Email</label>
-                                    <input id="form-email" name="contactMail" type="email" class="form-control contact-mail" placeholder="Type your email">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="form-message">your message</label>
-                            <textarea id="form-message" name="contactMessage" class="form-control contact-message" placeholder="Type your message here"></textarea>
-                        </div>
-                        <button type="submit">Send message</button>
-                        <span class="contact-submit-progress"></span>
-                        <p class="contact-submit-message"></p>
-                    </form>
-                </div>
-                <div style="display:none;" id="thankyou_message">
-                  <h2 align="center">Thanks for contacting me! I'll be in touch soon.</h2>
-                </div>
-            </div>
-        </section>
-        <!--========== End contact-area =============-->
+/* ---------- Sticky nav ---------- */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; flex-wrap: wrap; }
+.brand {
+  font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+}
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 9px; background: var(--sun); color: var(--ink);
+  display: grid; place-items: center; font-size: 0.95rem; font-weight: 800;
+}
+.nav { display: flex; align-items: center; gap: 6px; }
+.nav a {
+  text-decoration: none; font-weight: 500; font-size: 0.98rem; padding: 8px 14px; border-radius: 999px;
+  color: var(--muted); transition: background-color .2s, color .2s;
+}
+.nav a:hover { background: var(--tint); color: var(--fg); }
+.nav a[aria-current="true"] { background: var(--blue); color: var(--on-blue); }
 
+.menu-btn {
+  display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--fg); cursor: pointer; padding: 0; position: relative;
+}
+.menu-btn span {
+  position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 2px; background: currentColor;
+  transition: transform .25s, opacity .2s, top .25s;
+}
+.menu-btn span:nth-child(1) { top: 15px; }
+.menu-btn span:nth-child(2) { top: 21px; }
+.menu-btn span:nth-child(3) { top: 27px; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
 
-        <!--=============Start footer-area ===========-->
-        <footer class="footer-area2">
-            <div class="footer-top">
-                <div class="container">
-                    <a class="f-logo">
-                        Meaghan Lewis
-                    </a>
-                    <p></p>
-                    <!-- <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p> -->
-                    <ul class="f-social">
-                        <li><a href="https://www.facebook.com/meaghan.lewis.56"><i class="fa fa-facebook"></i></a></li>
-                        <li><a href="https://twitter.com/iammeaghanlewis"><i class="fa fa-twitter"></i></a></li>
-                        <li><a href="https://www.linkedin.com/in/meaghan-lewis/"><i class="fa fa-linkedin"></i></a></li>
-                        <li><a href="https://www.instagram.com/moneikmarie/"><i class="fa fa-instagram"></i></a></li>
-                        <li><a href="https://github.com/meaghanlewis"><i class="fa  fa-github"></i></a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="container">
-                    Copyright &copy; 2020 <a href="#"></a>
-                </div>
-            </div>
-        </footer>
-        <!--=============End footer-area ===========-->
-        <!-- js -->
-        <script data-cfasync="false" src="js/form-submission-handler.js"></script>
-        <script type="text/javascript" src="js/jquery-2.2.4.js"></script>
-        <script type="text/javascript" src="js/bootstrap.min.js"></script>
-        <script type="text/javascript" src="js/jquery.stellar.js"></script>
-        <script src="vendors/waypoint/waypoints.min.js"></script>
-        <script src="vendors/countdown/jquery.counterup.min.js"></script>
-        <script type="text/javascript" src="vendors/imagesloaded/imagesloaded.pkgd.min.js"></script>
-        <script type="text/javascript" src="vendors/isotope/isotope-min.js"></script>
-        <script type="text/javascript" src="vendors/magnific-popup/jquery.magnific-popup.min.js"></script>
-        <script type="text/javascript" src="vendors/owl-carousel/owl.carousel.min.js"></script>
-        <script type="text/javascript" src="js/jquery-imagefill.js"></script>
-        <script type="text/javascript" src="js/jquery-nav.js"></script>
-        <script type="text/javascript" src="js/nicescroll.js"></script>
-        <!-- custom js -->
-        <script type="text/javascript" src="js/custom.js"></script>
-    </body>
+@media (max-width: 760px) {
+  .menu-btn { display: block; }
+  .nav { display: none; flex-direction: column; align-items: stretch; width: 100%; gap: 4px; padding-bottom: 14px; }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 16px; border-radius: 12px; font-size: 1.05rem; }
+}
+
+/* ---------- Hero ---------- */
+.hero { background: var(--hero-bg); color: var(--hero-fg); padding-block: clamp(48px, 8vw, 96px); overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+.hero-grid > * { min-width: 0; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+  display: inline-block; margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 7.2vw, 5.2rem);
+  line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance;
+}
+.hero .lede { font-size: clamp(1.1rem, 2.2vw, 1.35rem); line-height: 1.5; margin-top: 24px; max-width: 34ch; font-weight: 500; }
+.hl { background: var(--hl-bg); color: var(--hl-fg); padding: 0 0.28em; border-radius: 0.18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hero .sub { margin-top: 16px; max-width: 52ch; opacity: 0.92; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700;
+  padding: 14px 24px; border-radius: 999px; border: 2px solid transparent; transition: transform .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-solid { background: var(--ink); color: #FFFFFF; }
+:root[data-theme="dark"] .btn-solid { background: var(--sun); color: var(--ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-solid { background: var(--sun); color: var(--ink); } }
+.btn-line { border-color: currentColor; color: var(--hero-fg); }
+
+.visual { position: relative; padding: 24px 0 32px; isolation: isolate; }
+.shape { position: absolute; z-index: -1; }
+.shape.s1 { width: 120px; height: 120px; border-radius: 50%; background: var(--coral); top: -4px; right: 2%; }
+.shape.s2 { width: 96px; height: 96px; border-radius: 22px; background: var(--blue); bottom: 0; left: 0; transform: rotate(12deg); }
+.shape.s3 { width: 150px; height: 44px; border-radius: 999px; background: var(--mint); bottom: 18px; right: 6%; }
+.code-card {
+  background: var(--code-bg); color: var(--code-fg); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 24px 50px -20px rgba(20, 24, 58, 0.55); margin-inline: 12px;
+}
+.code-top {
+  display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px;
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--code-dim); border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.code-card pre {
+  margin: 0; padding: 18px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.75;
+}
+.k { color: var(--code-c); } .s { color: var(--code-a); } .t { color: var(--code-b); } .d { color: var(--code-dim); }
+
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Sections ---------- */
+.band { padding-block: clamp(56px, 9vw, 104px); }
+.band.tinted { background: var(--tint); }
+.sec-head { display: grid; gap: 12px; margin-bottom: clamp(32px, 5vw, 52px); max-width: 60ch; }
+.sec-head h2 {
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance;
+}
+.sec-head p { color: var(--muted); }
+.label {
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue);
+}
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(32px, 6vw, 72px); align-items: start; }
+.about-grid > * { min-width: 0; }
+.about-text { display: grid; gap: 18px; max-width: 62ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.chip { font-family: var(--font-mono); font-size: 0.82rem; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.facts { margin: 0; display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.facts div { padding: 20px 24px; border-top: 1px solid var(--line); }
+.facts div:first-child { border-top: 0; }
+.facts dt { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 6px 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; line-height: 1.3; }
+@media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* Portfolio */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 22px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s; min-width: 0; }
+.card:hover { transform: translateY(-4px); }
+.tile {
+  height: 132px; display: flex; align-items: flex-end; padding: 16px 20px; color: var(--ink);
+  font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; letter-spacing: -0.04em; line-height: 1;
+}
+.card:nth-child(1) .tile { background: var(--f1); }
+.card:nth-child(2) .tile { background: var(--f2); }
+.card:nth-child(3) .tile { background: var(--f3); }
+.card:nth-child(4) .tile { background: var(--f4); }
+.card:nth-child(5) .tile { background: var(--f5); }
+.card:nth-child(6) .tile { background: var(--f6); }
+.card-body { padding: 22px 22px 26px; display: grid; gap: 10px; align-content: start; }
+.card h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+.card p { color: var(--muted); font-size: 1rem; }
+.card .tag { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+
+/* Experience */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 860px; }
+.job { display: grid; grid-template-columns: 200px 1fr; gap: 8px 32px; padding-block: 28px; border-top: 1px solid var(--line); }
+.job:first-child { border-top: 0; padding-top: 0; }
+.job > * { min-width: 0; }
+.when { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); padding-top: 6px; }
+.job h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; letter-spacing: -0.015em; line-height: 1.2; }
+.job .org { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; font-weight: 700; }
+.dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex: none; }
+.job p { margin-top: 10px; color: var(--muted); max-width: 56ch; }
+.job ul { margin: 12px 0 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 4px; }
+@media (max-width: 640px) { .job { grid-template-columns: 1fr; gap: 4px; } .when { padding-top: 0; } }
+
+footer { padding-block: 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.foot a { text-decoration: none; font-weight: 700; color: var(--fg); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Meaghan Osagie, back to top"><span class="brand-mark" aria-hidden="true">M</span>Meaghan Osagie</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#experience">Experience</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Technical writer &middot; Developer docs</span>
+        <h1 id="hero-title">Meaghan Osagie</h1>
+        <p class="lede">I write <span class="hl">documentation</span> that gets developers from question to working code.</p>
+        <p class="sub">Senior content developer with 15+ years across software quality, developer advocacy, and content creation. Most recently, writing docs at Microsoft.</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="#portfolio">See my work</a>
+          <a class="btn btn-line" href="#experience">Experience</a>
+        </div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">About</span>
+        <h2 id="about-title">About me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I have worked as a QA engineer, an engineering manager, a cloud advocate, and a program manager. That range means I know how software gets built, tested, and shipped, and I write for the people doing that work.</p>
+          <p>My documentation covers programming languages, AI, quantum computing, and data science. Right now I am focused on documentation work and AI topics.</p>
+          <div class="chips" aria-label="Topics">
+            <span class="chip">ASP.NET/.NET/C#</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">AI</span>
+            <span class="chip">Quantum computing</span>
+            <span class="chip">Data science</span>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Experience</dt><dd>15+ years in software</dd></div>
+          <div><dt>Education</dt><dd>B.S. Computer Engineering, Northwestern University</dd></div>
+          <div><dt>Most recent role</dt><dd>Senior Content Developer, Microsoft</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tinted" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Portfolio</span>
+        <h2 id="portfolio-title">Portfolio</h2>
+        <p>Subject areas I have written and taught across, from framework docs to emerging technology.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="tile" aria-hidden="true">.NET</div>
+          <div class="card-body">
+            <span class="tag">Documentation</span>
+            <h3>ASP.NET and .NET docs</h3>
+            <p>Reference, concept, and how-to content for web developers building on ASP.NET and .NET.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="tile" aria-hidden="true">AI</div>
+          <div class="card-body">
+            <span class="tag">Technical content</span>
+            <h3>AI for developers</h3>
+            <p>Explainers and guides that show developers how to put AI features into their own applications.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="tile" aria-hidden="true">Qb</div>
+          <div class="card-body">
+            <span class="tag">Emerging technology</span>
+            <h3>Quantum computing</h3>
+            <p>Approachable material that introduces quantum concepts and tooling to working programmers.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="tile" aria-hidden="true">DS</div>
+          <div class="card-body">
+            <span class="tag">Tutorials</span>
+            <h3>Data science</h3>
+            <p>Step-by-step tutorials that take readers from raw data to a working analysis.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="tile" aria-hidden="true">{ }</div>
+          <div class="card-body">
+            <span class="tag">Guides</span>
+            <h3>Programming languages</h3>
+            <p>Language guides and code samples written to be read, copied, and run.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="tile" aria-hidden="true">Adv</div>
+          <div class="card-body">
+            <span class="tag">Developer advocacy</span>
+            <h3>Cloud advocacy</h3>
+            <p>Content and programs that help developers adopt cloud tools and emerging technologies.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Experience</span>
+        <h2 id="exp-title">Experience</h2>
+        <p>Most recent first.</p>
+      </div>
+      <ol class="timeline">
+        <li class="job">
+          <div class="when">Mar 2022 &ndash; Nov 2026</div>
+          <div>
+            <h3>Senior Content Developer</h3>
+            <span class="org"><span class="dot" style="background: var(--f1)"></span>Microsoft</span>
+            <p>Wrote developer documentation for the following products: ASP.NET and .NET, Windows Server, and Azure Space.</p>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">Apr 2021 &ndash; March 2022</div>
+          <div>
+            <h3>Senior Cloud Advocate</h3>
+            <span class="org"><span class="dot" style="background: var(--f1)"></span>Microsoft</span>
+            <p>Designed engaging technical training materials for the Microsoft Learn platform by collaborating with cross-
+functional teams to ensure relevance and accessibility for developers in areas such as blockchain, quantum
+computing, AI, data science, and cyber security.</p>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">Dec 2019 &ndash; Apr 2021</div>
+          <div>
+            <h3>Senior Program Manager, Emerging Technologies</h3>
+            <span class="org"><span class="dot" style="background: var(--f1)"></span>Microsoft</span>
+            <p>Developed and integrated e-learning modules into innovative learning programs on emerging technologies,
+enhancing student and developer engagement through research-driven teaching methods and global
+workshop delivery.</p>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">Dec 2018 &ndash; Dec 2019</div>
+          <div>
+            <h3>Engineering Manager</h3>
+            <span class="org"><span class="dot" style="background: var(--f2)"></span>GitHub</span>
+            <p>Managed a talented team of engineers focused on developing innovative products and tools, including Issues,
+Projects, Pages, and Developer Tools.</p>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">Aug 2017 &ndash; Dec 2018</div>
+          <div>
+            <h3>Quality Engineer</h3>
+            <span class="org"><span class="dot" style="background: var(--f2)"></span>GitHub</span>
+            <p>Supported the Developer Tools team by implementing a comprehensive testing strategy for applications.</p>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">Since 2012</div>
+          <div>
+            <h3>Quality Assurance</h3>
+            <span class="org"><span class="dot" style="background: var(--f3)"></span>Lever &middot; Earnest &middot; ThoughtWorks</span>
+            <p>QA roles at three software companies, where my career in the industry began.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 Meaghan Osagie</span>
+    <a href="#home">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('menu-btn');
+  var nav = document.getElementById('site-nav');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  links.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 760) setOpen(false); });
+
+  var ids = ['about', 'portfolio', 'experience'];
+  function mark(id) {
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    var hero = document.getElementById('home');
+    if (hero) new IntersectionObserver(function (en) { if (en[0].isIntersecting) mark(''); }, { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
+  }
+})();
+</script>
+
+</body>
 </html>
